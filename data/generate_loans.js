@@ -107,5 +107,5 @@ for (const type of plan) {
 }
 
 printjson({ prepared: loans.length });
-const res = database.loans.insertMany(loans);
-printjson({ inserted: res.insertedCount });
+database.loans.insertMany(loans);
+printjson({ totalLoans: database.loans.countDocuments() });
