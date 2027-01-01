@@ -1,0 +1,23 @@
+{
+  "name": "library-members",
+  "version": "1.0.0",
+  "description": "Library Management - Members and Reservations API",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^8.0.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
