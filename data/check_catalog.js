@@ -1,4 +1,4 @@
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 // Find copies without an existing book
 const orphaned = db.copies.aggregate([

@@ -1,6 +1,6 @@
 // Remove an unused demonstration book and its copies.
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 const bookId = ObjectId("6775ff000000000000000001");
 

@@ -1,6 +1,6 @@
 // Correct a book title and synchronize related copies.
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 const bookId = ObjectId("6775ff000000000000000001");
 const newTitle = "MongoDB Fundamentals";

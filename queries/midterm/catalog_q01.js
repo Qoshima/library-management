@@ -1,7 +1,7 @@
 // Operation 1: Search books by title.
 // Which books contain the phrase "The Last Wish"?
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 printjson(
     db.books.find(

@@ -1,7 +1,7 @@
 // Operation 4: Add a new book edition.
 // How can a librarian register a new book?
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 printjson(
     db.books.insertOne({

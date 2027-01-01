@@ -1,4 +1,4 @@
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 db.createCollection("books", {
     validator: {

@@ -1,7 +1,7 @@
 // Operation 3: List copies by shelf with titles.
 // Which physical copies are located on shelf A-01?
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 printjson(
     db.copies.find(

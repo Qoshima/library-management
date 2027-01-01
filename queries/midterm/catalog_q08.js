@@ -1,7 +1,7 @@
 // Operation 2: Check available copies.
 // Which copies of The Last Wish are available?
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 if (!db.getCollectionNames().includes("loans")) {
     throw new Error("Loans collection must be imported first");

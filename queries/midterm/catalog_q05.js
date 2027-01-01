@@ -1,7 +1,7 @@
 // Operation 4: Register physical copies of a new edition.
 // How can a librarian add two copies of a new book?
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 const book = db.books.findOne({
     _id: ObjectId("6775ff000000000000000001")

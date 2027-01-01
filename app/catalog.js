@@ -5,7 +5,7 @@ async function main() {
     const client = await connectDB();
 
     try {
-        const db = client.db(process.env.MONGODB_DB || "library_db");
+        const db = client.db(process.env.MONGODB_DB || "library_management");
         const books = db.collection("books");
 
         console.log("Connected to MongoDB");

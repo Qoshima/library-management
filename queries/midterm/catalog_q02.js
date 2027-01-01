@@ -2,7 +2,7 @@
 // Which Fantasy or Adventure books were
 // published between 2000 and 2027?
 
-db = db.getSiblingDB("library_db");
+db = db.getSiblingDB("library_management");
 
 printjson(
     db.books.find(
