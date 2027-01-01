@@ -1,4 +1,4 @@
-// Q01: Find active reservations with member and book details.
+// Operation 4: Which active reservations include member and book details?
 
 const filter = {
     status: "pending",
