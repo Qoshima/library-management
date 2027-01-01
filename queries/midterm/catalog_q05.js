@@ -1,5 +1,4 @@
-// Operation 4: Register physical copies of a new edition.
-// How can a librarian add two copies of a new book?
+// Operation 9: How can a librarian register physical copies of a new edition?
 
 db = db.getSiblingDB("library_management");
 
