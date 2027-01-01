@@ -1,0 +1,21 @@
+{
+  "_id": {
+    "$oid": "677500000000000000000001"
+  },
+  "title": "The Last Wish",
+  "isbn": "9780316029186",
+  "authors": [
+    "Andrzej Sapkowski"
+  ],
+  "genres": [
+    "Fantasy",
+    "Adventure"
+  ],
+  "publication": {
+    "publisher": "Orbit",
+    "year": {
+      "$numberInt": "2007"
+    },
+    "language": "English"
+  }
+}
