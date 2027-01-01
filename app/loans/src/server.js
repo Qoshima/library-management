@@ -2,7 +2,7 @@ require("dotenv").config();
 const app = require("./app");
 const { connect, close } = require("./config/database");
 
-const port = process.env.PORT || 3002;
+const port = process.env.PORT || 3003;
 
 (async () => {
   await connect();

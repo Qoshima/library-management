@@ -1,32 +1,46 @@
 const { ObjectId } = require("mongodb");
 const { getDb } = require("../config/database");
 
+function parseId(value, field) {
+  if (typeof value !== "string" ||
+      !/^[a-fA-F0-9]{24}$/.test(value)) {
+    const error = new Error(`Invalid ${field}`);
+    error.status = 400;
+    throw error;
+  }
+  return new ObjectId(value);
+}
+
 async function listOpenLoans(memberId) {
   const db = getDb();
   const filter = { returnedAt: null };
-  if (memberId) filter.memberId = new ObjectId(memberId);
+  if (memberId !== undefined) {
+    filter.memberId = parseId(memberId, "memberId");
+  }
   return db.collection("loans").find(filter).sort({ dueAt: 1 }).limit(100).toArray();
 }
 
 async function getLoan(id) {
-  return getDb().collection("loans").findOne({ _id: new ObjectId(id) });
+  return getDb().collection("loans").findOne({ _id: parseId(id, "loan ID") });
 }
 
-async function createLoan({ memberId, copyId }) {
+async function createLoan(data) {
+  const memberId = parseId(data?.memberId, "memberId");
+  const copyId = parseId(data?.copyId, "copyId");
   const db = getDb();
-  const member = await db.collection("members").findOne({ _id: new ObjectId(memberId) });
+  const member = await db.collection("members").findOne({ _id: memberId });
   if (!member) {
     const e = new Error("Member not found");
     e.status = 404;
     throw e;
   }
-  if (member.status && member.status !== "active") {
+  if (member.status !== "active") {
     const e = new Error("Member is not active");
     e.status = 409;
     throw e;
   }
 
-  const copy = await db.collection("copies").findOne({ _id: new ObjectId(copyId) });
+  const copy = await db.collection("copies").findOne({ _id: copyId });
   if (!copy) {
     const e = new Error("Copy not found");
     e.status = 404;
@@ -47,7 +61,12 @@ async function createLoan({ memberId, copyId }) {
 
     if (copy.bookId) {
       await db.collection("reservations").updateMany(
-        { memberId: member._id, bookId: copy.bookId, status: "pending" },
+        {
+          memberId: member._id,
+          bookId: copy.bookId,
+          status: "pending",
+          expiresAt: { $gt: now }
+        },
         { $set: { status: "completed" } }
       );
     }
@@ -66,7 +85,7 @@ async function createLoan({ memberId, copyId }) {
 async function returnLoan(id) {
   const db = getDb();
   const res = await db.collection("loans").updateOne(
-    { _id: new ObjectId(id), returnedAt: { $type: "null" } },
+    { _id: parseId(id, "loan ID"), returnedAt: { $type: "null" } },
     { $set: { returnedAt: new Date() } }
   );
 
