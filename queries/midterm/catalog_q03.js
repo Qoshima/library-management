@@ -1,5 +1,4 @@
-// Operation 3: List copies by shelf with titles.
-// Which physical copies are located on shelf A-01?
+// Operation 5: Which physical copies and book titles are on shelf A-1?
 
 db = db.getSiblingDB("library_management");
 
