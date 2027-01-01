@@ -1,3 +1,5 @@
+// Operation 6 (historical data demonstration): How can two loan records be inserted together?
+
 const database = db.getSiblingDB("library_management");
 const member = database.members.findOne({ status: "active" });
 const usedCopyIds = database.loans.distinct("copyId");
