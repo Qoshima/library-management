@@ -1,5 +1,4 @@
-// Operation 4: Add a new book edition.
-// How can a librarian register a new book?
+// Operation 9: How can a librarian register a new edition?
 
 db = db.getSiblingDB("library_management");
 
