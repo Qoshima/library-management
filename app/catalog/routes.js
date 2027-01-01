@@ -6,7 +6,8 @@ const {
     getBookById,
     listCopies,
     createBook,
-    updateBookTitle
+    updateBookTitle,
+    getAvailability
 } = require("./service");
 
 function createCatalogRouter(db) {
@@ -135,7 +136,30 @@ function createCatalogRouter(db) {
             next(error);
         }
     });
+    router.get("/books/:id/availability", async (req, res, next) => {
+        try {
+            if (!ObjectId.isValid(req.params.id)) {
+                return res.status(400).json({
+                    error: "Invalid book ID"
+                });
+            }
 
+            const result = await getAvailability(
+                db,
+                req.params.id
+            );
+
+            if (!result) {
+                return res.status(404).json({
+                    error: "Book not found"
+                });
+            }
+
+            res.json(result);
+        } catch (error) {
+            next(error);
+        }
+    });
     return router;
 }
 

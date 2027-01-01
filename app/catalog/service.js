@@ -93,10 +93,71 @@ async function updateBookTitle(db, id, title) {
         throw syncError;
     }
 }
+async function getAvailability(db, id) {
+    const bookId = new ObjectId(id);
+
+    const book = await db.collection("books").findOne({
+        _id: bookId
+    });
+
+    if (!book) {
+        return null;
+    }
+
+    const loansExist = await db.listCollections({
+        name: "loans"
+    }).hasNext();
+
+    if (!loansExist) {
+        const error = new Error("Loans collection is not ready");
+        error.status = 503;
+        throw error;
+    }
+
+    const copies = await db.collection("copies").aggregate([
+        {
+            $match: { bookId }
+        },
+        {
+            $lookup: {
+                from: "loans",
+                localField: "_id",
+                foreignField: "copyId",
+                pipeline: [
+                    {
+                        $match: {
+                            returnedAt: { $type: "null" }
+                        }
+                    }
+                ],
+                as: "activeLoans"
+            }
+        },
+        {
+            $match: {
+                activeLoans: { $size: 0 }
+            }
+        },
+        {
+            $project: {
+                barcode: 1,
+                shelf: 1,
+                bookTitle: 1
+            }
+        }
+    ]).toArray();
+
+    return {
+        bookId,
+        availableCount: copies.length,
+        copies
+    };
+}
 module.exports = {
     listBooks,
     getBookById,
     listCopies,
     createBook,
-    updateBookTitle
+    updateBookTitle,
+    getAvailability
 };

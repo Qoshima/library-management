@@ -191,3 +191,59 @@ test("Create book and synchronize copy titles", async () => {
         }
     }
 });
+test("Check book availability", async () => {
+    const id = "677500000000000000000001";
+
+    const response = await request(app)
+        .get(`/api/books/${id}/availability`);
+
+    const loansExist = await db.listCollections({
+        name: "loans"
+    }).hasNext();
+
+    if (!loansExist) {
+        assert.equal(response.status, 503);
+        assert.equal(
+            response.body.error,
+            "Loans collection is not ready"
+        );
+    } else {
+        assert.equal(response.status, 200);
+
+        const copies = await db.collection("copies")
+            .find({ bookId: new ObjectId(id) })
+            .toArray();
+
+        const activeLoans = await db.collection("loans")
+            .find({
+                copyId: {
+                    $in: copies.map(copy => copy._id)
+                },
+                returnedAt: { $type: "null" }
+            })
+            .toArray();
+
+        const borrowedIds = new Set(
+            activeLoans.map(loan => String(loan.copyId))
+        );
+
+        const expectedIds = copies
+            .filter(copy => !borrowedIds.has(String(copy._id)))
+            .map(copy => String(copy._id))
+            .sort();
+
+        const actualIds = response.body.copies
+            .map(copy => String(copy._id))
+            .sort();
+
+        assert.deepEqual(actualIds, expectedIds);
+        assert.equal(response.body.availableCount, expectedIds.length);
+    }
+});
+
+test("Reject invalid availability ID", async () => {
+    const response = await request(app)
+        .get("/api/books/abc/availability");
+
+    assert.equal(response.status, 400);
+});
