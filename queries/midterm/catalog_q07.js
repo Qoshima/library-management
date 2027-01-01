@@ -1,4 +1,4 @@
-// Remove an unused demonstration book and its copies.
+// Operation 9 (demo cleanup): How can a librarian remove the unused demonstration edition and its copies?
 
 db = db.getSiblingDB("library_management");
 
