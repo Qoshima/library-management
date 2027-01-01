@@ -1,3 +1,5 @@
+// Operation 6: How can a librarian issue an available physical copy?
+
 const database = db.getSiblingDB("library_management");
 const member = database.members.findOne({ status: "active" });
 const openCopyIds = database.loans.distinct("copyId", { returnedAt: null });
