@@ -1,0 +1,17 @@
+{
+  "_id": {
+    "$oid": "677500000000000100000001"
+  },
+  "fullName": "Alex Clark",
+  "contact": {
+    "email": "member1@example.com",
+    "phone": "+77000000001"
+  },
+  "status": "active",
+  "registeredAt": {
+    "$date": "2026-08-12T09:00:55.773Z"
+  },
+  "schemaVersion": {
+    "$numberInt": "2"
+  }
+}
