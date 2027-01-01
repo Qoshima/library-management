@@ -1,4 +1,4 @@
-// Correct a book title and synchronize related copies.
+// Operation 9 (catalog maintenance): How can a librarian rename an edition and synchronize all copies?
 
 db = db.getSiblingDB("library_management");
 
