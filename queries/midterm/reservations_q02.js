@@ -1,4 +1,4 @@
-// Q02: Create a reservation with reference validation.
+// Operation 8: How can a reader reserve a book with valid references?
 
 const memberId = ObjectId(
     "677500000000000100000001"
